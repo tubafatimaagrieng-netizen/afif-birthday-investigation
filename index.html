@@ -1,703 +1,184 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Case File 001 | The Boss Investigation</title>
-
+<meta name="theme-color" content="#100b1a">
+<title>BOSS LEVEL 999</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
-
-:root{
-  --paper:#ead9b8;
-  --light:#f5e9d2;
-  --ink:#34251b;
-  --brown:#76543b;
-  --red:#9e392d;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  padding:20px 12px 40px;
-  color:var(--ink);
-  font-family:'Courier Prime',monospace;
-  background:
-  radial-gradient(ellipse at 20% 20%,#70573b,transparent 45%),
-  radial-gradient(ellipse at 80% 80%,#3a2a20,transparent 50%),
-  #493628;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.shell{max-width:760px;margin:auto}
-.topline,.footer{
-  color:#e4cfaa;
-  display:flex;
-  justify-content:space-between;
-  font-size:10px;
-  letter-spacing:2px;
-  margin:0 5px 12px;
-}
-.footer{display:block;text-align:center;margin-top:18px}
-.paper{
-  position:relative;
-  background:
-  radial-gradient(ellipse at 10% 15%,#fff5d4,transparent 50%),
-  radial-gradient(ellipse at 90% 90%,#d0b58d,transparent 55%),
-  var(--paper);
-  padding:clamp(22px,6vw,54px);
-  box-shadow:0 12px 35px #160e0b88;
-  border:1px solid #c5a982;
-  min-height:500px;
-}
-.paper:before{
-  content:"";
-  position:absolute;
-  inset:9px;
-  border:1px solid #a98b67;
-  pointer-events:none;
-}
-.hidden{display:none!important}
-.stamp{
-  display:inline-block;
-  border:2px solid var(--red);
-  color:var(--red);
-  padding:7px 12px;
-  transform:rotate(-5deg);
-  font-weight:bold;
-  font-size:11px;
-  letter-spacing:2px;
-}
-h1,h2,h3{
-  font-family:'Special Elite',serif;
-  font-weight:400;
-}
-h1{
-  font-size:clamp(35px,8vw,63px);
-  line-height:1.05;
-  margin:35px 0 12px;
-  text-align:center;
-}
-h2{font-size:clamp(25px,6vw,37px)}
-.subtitle{
-  text-align:center;
-  letter-spacing:3px;
-  font-size:11px;
-  color:var(--brown);
-}
-.rule{border:0;border-top:1px solid #aa8c68;margin:25px 0}
-.type{
-  font-family:'Special Elite',serif;
-  font-size:17px;
-  line-height:1.8;
-}
-.small{font-size:11px;line-height:1.7;color:var(--brown)}
-.center{text-align:center}
-.metadata{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin:30px 0;
-}
-.meta{
-  border:1px solid #b69a75;
-  padding:12px;
-  font-size:11px;
-  line-height:1.8;
-}
-.meta strong{
-  display:block;
-  color:var(--red);
-  letter-spacing:1px;
-}
-.btn{
-  display:block;
-  width:100%;
-  max-width:340px;
-  margin:22px auto 0;
-  padding:15px 18px;
-  background:var(--ink);
-  color:var(--light);
-  border:1px solid var(--ink);
-  letter-spacing:2px;
-  font-weight:bold;
-  font-size:12px;
-  transition:.2s;
-}
-.btn:hover{background:var(--red);border-color:var(--red)}
-.btn.secondary{
-  background:transparent;
-  color:var(--ink);
-  border:1px solid #987653;
-}
-.btn.secondary:hover{background:#d8c29f}
-.section-tag{
-  color:var(--red);
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:bold;
-}
-.progress{
-  height:5px;
-  background:#c6ad89;
-  margin:12px 0 28px;
-}
-.progress span{
-  display:block;
-  height:100%;
-  background:var(--red);
-  width:0;
-  transition:.3s;
-}
-.clue-card{
-  background:#ddc7a2;
-  border:1px solid #b99a70;
-  padding:20px;
-  margin:22px 0;
-  box-shadow:3px 4px 0 #b49a75;
-}
-.code{
-  font-family:'Special Elite',serif;
-  font-size:clamp(27px,7vw,43px);
-  text-align:center;
-  letter-spacing:5px;
-  margin:22px 0;
-  overflow-wrap:anywhere;
-}
-.answer{
-  display:block;
-  width:100%;
-  background:#f4e8d2;
-  border:1px solid #987653;
-  padding:15px;
-  font-size:16px;
-  color:var(--ink);
-  outline:none;
-  text-transform:uppercase;
-}
-.answer:focus{border:2px solid var(--red)}
-.feedback{
-  min-height:25px;
-  text-align:center;
-  font-size:12px;
-  margin-top:14px;
-  font-weight:bold;
-}
-.feedback.bad{color:#a22e25}
-.feedback.good{color:#35603d}
-.hint{
-  background:#e5d2ae;
-  padding:13px;
-  font-size:12px;
-  line-height:1.7;
-  border-left:3px solid var(--red);
-  margin-top:14px;
-}
-.evidence{
-  border:1px dashed #987653;
-  padding:17px;
-  margin:15px 0;
-  text-align:center;
-  background:#e3d0ae;
-}
-.evidence-number{
-  font-family:'Special Elite';
-  font-size:32px;
-  color:var(--red);
-}
-.photo-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-  margin:25px 0;
-}
-.polaroid{
-  background:#f5ead7;
-  padding:10px 10px 25px;
-  box-shadow:2px 4px 9px #5b412955;
-  transform:rotate(-2deg);
-  min-width:0;
-}
-.polaroid:nth-child(even){transform:rotate(2deg)}
-.photo-placeholder{
-  aspect-ratio:1/1;
-  background:#d6c09d;
-  border:1px dashed #9c7e57;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:12px;
-  font-size:11px;
-  color:#76543b;
-}
-.polaroid p{
-  font-family:'Special Elite';
-  font-size:12px;
-  text-align:center;
-  margin:13px 0 0;
-}
-.letter{
-  background:#f5e9d2;
-  padding:25px;
-  border:1px solid #c3a47b;
-  box-shadow:inset 0 0 35px #cdb58d66;
-  font-family:'Cormorant Garamond',serif;
-  font-size:19px;
-  line-height:1.65;
-}
-.letter h2{text-align:center;font-size:32px}
-.signature{
-  font-family:'Special Elite';
-  font-size:16px;
-  margin-top:25px;
-}
-@media(max-width:420px){
-  body{padding:12px 8px 35px}
-  .paper{padding:25px 20px}
-  .metadata{gap:7px}
-  .meta{padding:9px;font-size:10px}
-  .photo-grid{gap:10px}
-}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--bg:#100b1a;--panel:#1b1329;--panel2:#251a38;--purple:#b66cff;--pink:#f078ff;--green:#b5ff68;--white:#f7efff;--muted:#b8a8c9;--line:#65428a;--gold:#ffd66b}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--white);font-family:'VT323',monospace;font-size:22px;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#382052 0%,#171022 48%,#0d0914 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px 5px);z-index:5}
+button,input{font:inherit}button{cursor:pointer;color:var(--white);border:2px solid var(--purple);background:#241535;padding:13px 16px;box-shadow:4px 4px 0 #090610;transition:transform .12s,background .12s}button:hover{background:#39224f;transform:translateY(-2px)}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #090610}button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#app{width:min(760px,100%);margin:auto;padding:20px 16px 50px;position:relative;z-index:1}.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.tiny{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.8;color:var(--muted)}.sound{font-size:18px;padding:8px 10px}.screen{display:none;animation:appear .35s ease}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(145deg,#211630,#160f22);border:2px solid var(--line);box-shadow:0 0 0 4px #0a0710,0 0 25px #a34cff24;padding:clamp(18px,4vw,30px);margin:12px 0}.hero{text-align:center;padding:32px 16px}.eyebrow{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--green);letter-spacing:1px;line-height:2}.logo{font-family:'Press Start 2P',monospace;font-size:clamp(25px,7vw,48px);line-height:1.45;color:#fff;text-shadow:4px 4px 0 #7538a8,0 0 22px #c16cff;margin:18px 0}.subtitle{color:#d5b8f4;font-size:27px}.pixel-art{margin:22px auto;width:150px;height:110px;position:relative;image-rendering:pixelated}.alien{position:absolute;left:35px;top:15px;width:80px;height:75px;background:var(--purple);box-shadow:0 0 25px #bd72ff;clip-path:polygon(25% 0,75% 0,75% 12%,100% 12%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%,0 12%,25% 12%)}.alien:before{content:"";position:absolute;left:17px;top:25px;width:12px;height:16px;background:#160d22;box-shadow:34px 0 #160d22}.alien:after{content:"";position:absolute;left:29px;top:51px;width:22px;height:7px;background:#160d22}.star{position:absolute;color:var(--green);font-size:28px;animation:blink 1.2s infinite alternate}.s1{left:8px;top:8px}.s2{right:2px;top:50px;animation-delay:.4s}@keyframes blink{to{opacity:.2;transform:scale(.7)}}
+h2{font-family:'Press Start 2P',monospace;font-size:clamp(15px,4vw,21px);line-height:1.8;color:#e7c7ff;margin:8px 0 18px}h3{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.8;color:var(--green)}p{line-height:1.25;margin:10px 0;color:#e6d9f2}.muted{color:var(--muted)}.center{text-align:center}.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}.primary{background:linear-gradient(135deg,#873bd0,#51238a);border-color:#d9aaff}.green{border-color:var(--green);color:var(--green)}.bar{height:12px;background:#080610;border:1px solid #69478a;margin:12px 0 18px;overflow:hidden}.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b45db,#e17cff);transition:width .3s}.stats{display:flex;justify-content:space-between;gap:8px;font-size:18px;color:var(--muted)}.level-tag{display:inline-block;border:1px solid var(--purple);color:#dfbdff;padding:6px 9px;font-family:'Press Start 2P',monospace;font-size:8px;margin-bottom:14px}.gamebox{background:#0e0a16;border:2px solid #56377b;padding:18px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.signal{width:90px;height:90px;border-radius:50%;background:#392d43;border:8px solid #78618c;box-shadow:inset 0 0 0 5px #171020}.signal.go{background:#9cff5d;border-color:#d7ffad;box-shadow:0 0 30px #8cff58,inset 0 0 0 5px #4c8d34}.signal.early{background:#ff557d;border-color:#ffb1c4;box-shadow:0 0 25px #ff557d}.bigtime{font-family:'Press Start 2P',monospace;font-size:clamp(18px,5vw,27px);color:var(--green)}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(55px,1fr));gap:9px;width:min(390px,100%);margin:8px auto}.memory-card{height:68px;padding:0;font-size:30px;background:#281a3a;border:2px solid #8f58c2}.memory-card.revealed,.memory-card.matched{background:#4a2c68;border-color:var(--pink)}.memory-card.matched{opacity:.45}.scene{position:relative;width:100%;max-width:540px;height:285px;margin:12px auto;background:linear-gradient(#24153a 0 65%,#37234a 65%);border:3px solid #8c5ac0;overflow:hidden;image-rendering:pixelated}.scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:repeating-linear-gradient(90deg,#30203f 0 35px,#3d2850 35px 70px)}.moon{position:absolute;right:35px;top:22px;width:40px;height:40px;background:#e6d0ff;box-shadow:0 0 22px #d9aaff;border-radius:50%}.window{position:absolute;left:35px;top:50px;width:65px;height:80px;border:8px solid #583875;background:#161020;box-shadow:inset 0 0 0 4px #a86bdb}.shelf{position:absolute;left:0;right:0;top:170px;height:12px;background:#9c68c5}.crate{position:absolute;bottom:22px;width:65px;height:48px;background:#80502e;border:5px solid #c18a4b}.crate.one{left:30%}.crate.two{right:12%}.hidden-item{position:absolute;border:0;background:transparent;box-shadow:none;padding:0;font-size:27px;filter:drop-shadow(0 0 5px #fff);z-index:2}.hidden-item:hover{background:transparent;transform:scale(1.25)}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.quiz-options button{text-align:left;min-height:55px}.feedback{min-height:28px;color:var(--green);text-align:center;margin-top:12px}.letter{background:#f1e4c7;color:#34251c;padding:24px 20px;box-shadow:5px 6px 0 #090610;border:1px solid #d5bd92;transform:rotate(-.4deg)}.letter h2,.letter h3{color:#4a2b22}.letter p{color:#3e2d24}.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.photo{aspect-ratio:4/5;background:#d8c8a9;border:7px solid #fff8e9;box-shadow:0 3px 10px #0006;display:flex;align-items:center;justify-content:center;text-align:center;color:#624b3d;font-size:19px;padding:8px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photo small{display:block;font-size:15px}.footer{text-align:center;color:#8f7ba3;font-size:16px;margin-top:28px}.hidden{display:none!important}.name-input{width:min(320px,100%);background:#0d0914;color:#fff;border:2px solid #8955b9;padding:12px;text-align:center;font-size:24px}.toast{color:var(--gold);min-height:25px}.credits{font-size:17px;color:#b9a7ca;line-height:1.5}
+@media(max-width:420px){#app{padding:14px 12px 35px}.panel{padding:17px 13px}.memory-card{height:60px}.scene{height:250px}.quiz-options{grid-template-columns:1fr}.logo{font-size:25px}.photos{gap:7px}.photo{border-width:5px}}
 </style>
 </head>
-
 <body>
-<div class="shell">
+<div id="app">
+  <div class="topbar"><div class="tiny">ARCADE SYSTEM // V.999</div><button class="sound" id="soundBtn" aria-label="Toggle sound">♫ SOUND: ON</button></div>
 
-<div class="topline">
-  <span>PRIVATE INVESTIGATION UNIT</span>
-  <span>FILE NO. 001</span>
+  <section class="screen active" id="start">
+    <div class="panel hero">
+      <div class="eyebrow">★ PLAYER 001 DETECTED ★</div>
+      <div class="pixel-art"><div class="alien"></div><span class="star s1">✦</span><span class="star s2">✧</span></div>
+      <div class="logo">BOSS<br>LEVEL 999</div>
+      <div class="subtitle">PRESS START TO PROVE YOURSELF</div>
+      <p class="muted">Four challenges. One legendary player.<br>One very important surprise.</p>
+      <div style="margin:22px 0 8px"><input class="name-input" id="playerName" maxlength="18" value="BOSS" aria-label="Player name"></div>
+      <div class="btnrow"><button class="primary" id="startBtn">▶ START GAME</button></div>
+      <p class="tiny" style="margin-top:22px">BEST PLAYED WITH SOUND ON</p>
+    </div>
+  </section>
+
+  <section class="screen" id="brief">
+    <div class="panel">
+      <span class="level-tag">SYSTEM MESSAGE</span><h2>WELCOME, PLAYER.</h2>
+      <p id="welcomeText">Your mission is simple: survive four levels and unlock the final file.</p>
+      <p>Earn XP, collect your rank and do not rage-quit. The arcade is watching.</p>
+      <div class="bar"><span id="progressA"></span></div>
+      <div class="stats"><span>XP: <b id="xpA">0</b></span><span>LEVELS: 0/4</span></div>
+      <div class="btnrow"><button class="primary" id="level1Btn">ENTER LEVEL 01 →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="reaction">
+    <div class="panel">
+      <span class="level-tag">LEVEL 01 / REFLEX</span><h2>REACTION SPEED TEST</h2>
+      <p>Wait for the signal to turn GREEN. Tap as fast as you can. Three rounds. No cheating, Boss.</p>
+      <div class="gamebox">
+        <div class="signal" id="signal"></div><div class="bigtime" id="reactionText">READY?</div>
+        <button class="primary" id="reactionBtn">START ROUND 1</button>
+        <div class="muted" id="reactionHint">Do not tap until the light turns green.</div>
+      </div>
+      <div class="stats"><span>ROUND: <b id="roundNo">0/3</b></span><span>BEST: <b id="bestTime">—</b></span></div>
+      <div class="feedback" id="reactionFeedback"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="memory">
+    <div class="panel">
+      <span class="level-tag">LEVEL 02 / MEMORY</span><h2>MEMORY OVERLOAD</h2>
+      <p>Find all four matching pairs. Memorize the cards, then match them before the move counter runs out.</p>
+      <div class="stats"><span>MOVES: <b id="moves">0</b>/18</span><span>MATCHED: <b id="matches">0</b>/4</span></div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div class="feedback" id="memoryFeedback">Memorize the symbols!</div>
+      <div class="btnrow"><button id="memoryContinue" class="primary hidden">CLAIM XP →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="hidden">
+    <div class="panel">
+      <span class="level-tag">LEVEL 03 / OBSERVATION</span><h2>FIND THE HIDDEN OBJECT</h2>
+      <p>Three items are hiding in this room. Find the KEY, STAR and TROPHY. Tap the objects when you spot them.</p>
+      <div class="stats"><span>FOUND: <b id="foundCount">0</b>/3</span><span>TIME: <b id="hiddenTime">45</b>s</span></div>
+      <div class="scene" id="scene">
+        <div class="moon"></div><div class="window"></div><div class="shelf"></div><div class="crate one"></div><div class="crate two"></div>
+        <button class="hidden-item" data-item="key" aria-label="Hidden key" style="left:18%;top:65%">🔑</button>
+        <button class="hidden-item" data-item="star" aria-label="Hidden star" style="right:25%;top:44%">⭐</button>
+        <button class="hidden-item" data-item="trophy" aria-label="Hidden trophy" style="right:8%;bottom:14%">🏆</button>
+      </div>
+      <div class="feedback" id="hiddenFeedback">The room is suspiciously full of secrets.</div>
+      <div class="btnrow"><button id="hiddenContinue" class="primary hidden">UNLOCK LEVEL 04 →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="panel">
+      <span class="level-tag">LEVEL 04 / BRAIN POWER</span><h2>THE IMPOSSIBLE QUIZ</h2>
+      <p>Five questions. A mix of riddles, logic and completely unnecessary confusion.</p>
+      <div class="stats"><span>QUESTION: <b id="qNo">1</b>/5</span><span>SCORE: <b id="qScore">0</b></span></div>
+      <div class="bar"><span id="quizProgress"></span></div>
+      <h3 id="questionText">Loading question...</h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="btnrow"><button class="primary hidden" id="nextQuestion">NEXT QUESTION →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="victory">
+    <div class="panel center">
+      <div class="eyebrow">★ ALL LEVELS CLEARED ★</div>
+      <div class="logo" style="font-size:clamp(24px,6vw,38px)">VICTORY!</div>
+      <div class="pixel-art"><div class="alien" style="background:var(--green);box-shadow:0 0 25px var(--green)"></div><span class="star s1">✦</span><span class="star s2">★</span></div>
+      <h2 id="rankTitle">LEGENDARY BOSS</h2>
+      <div class="bigtime"><span id="finalXP">0</span> XP</div>
+      <p id="rankMessage">The arcade recognises your greatness. Access granted.</p>
+      <div class="bar"><span id="progressFinal"></span></div>
+      <div class="btnrow"><button class="primary" id="revealBtn">🎁 OPEN SECRET REWARD</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="letterScreen">
+    <div class="panel center">
+      <span class="level-tag">SECRET FILE UNLOCKED</span>
+      <h2 style="margin-bottom:8px">HAPPY BIRTHDAY, AFIF!</h2>
+      <p class="muted">The game is over. The birthday celebration begins.</p>
+      <div class="photos">
+        <div class="photo"><div>PHOTO 01<small>Add your image in the code</small></div></div>
+        <div class="photo"><div>PHOTO 02<small>Add your image in the code</small></div></div>
+        <div class="photo"><div>PHOTO 03<small>Add your image in the code</small></div></div>
+        <div class="photo"><div>PHOTO 04<small>Add your image in the code</small></div></div>
+      </div>
+      <div class="letter" style="text-align:left">
+        <h3>DEAR BOSS,</h3>
+        <p>Congratulations. You have officially unlocked another year. Your achievement has been reviewed, your XP has been counted, and your status as a certified Boss remains questionable but impressive.</p>
+        <p>Jokes aside, I hope this year brings you good opportunities, big wins, genuine happiness and plenty of reasons to smile. Keep doing your thing, keep growing, and don't let the world make you any less you.</p>
+        <p>Have an amazing birthday, Afif. Wishing you a year full of success, good health, memorable moments and everything you're working towards.</p>
+        <p><b>Stay legendary, Boss. ❤️</b></p>
+        <p style="text-align:right">— Your favourite game developer (unofficially)</p>
+      </div>
+      <p class="credits" style="margin-top:22px">THANK YOU FOR PLAYING<br>BOSS LEVEL 999<br><span style="color:var(--pink)">GAME OVER? NEVER.</span></p>
+      <div class="btnrow"><button id="replayBtn">↻ PLAY AGAIN</button></div>
+    </div>
+  </section>
+  <div class="footer">INSERT COIN • STAY LEGENDARY • BOSS LEVEL 999</div>
 </div>
-
-<main class="paper">
-
-<!-- OPENING -->
-<section id="intro">
-  <div class="center">
-    <span class="stamp">CLASSIFIED</span>
-  </div>
-
-  <h1>THE BOSS<br>INVESTIGATION</h1>
-  <p class="subtitle">A CLASSIFIED CASE • ESTABLISHED 2026</p>
-
-  <hr class="rule">
-
-  <p class="type">To the assigned detective,</p>
-
-  <p class="type">
-    Two individuals. One shared interest. A digital trail
-    connecting their worlds.
-  </p>
-
-  <p class="type">
-    A planned shoot that never happened as expected.
-    A restaurant meeting that eventually brought them
-    face to face. And a series of suspicious events that
-    followed.
-  </p>
-
-  <p class="type">
-    Your mission is to investigate the evidence and
-    uncover the identity of the individual at the centre
-    of this case.
-  </p>
-
-  <div class="metadata">
-    <div class="meta"><strong>CASE STATUS</strong>Unsolved</div>
-    <div class="meta"><strong>DIFFICULTY</strong>Classified</div>
-    <div class="meta"><strong>SUBJECT</strong>Unknown</div>
-    <div class="meta"><strong>MISSION</strong>Identify the person</div>
-  </div>
-
-  <p class="center small">
-    Three encrypted clues. One final identity.
-    A document you were never supposed to find.
-  </p>
-
-  <button class="btn" onclick="startGame()">
-    ACCEPT INVESTIGATION →
-  </button>
-</section>
-
-<!-- CLUE GAME -->
-<section id="game" class="hidden">
-
-  <div class="section-tag">CONFIDENTIAL INVESTIGATION</div>
-  <div class="progress"><span id="progressBar"></span></div>
-
-  <p class="small" id="stageCount">EVIDENCE 01 / 03</p>
-
-  <h2 id="clueTitle"></h2>
-  <p class="type" id="clueStory"></p>
-
-  <div class="clue-card">
-    <div class="section-tag center">RECOVERED EVIDENCE</div>
-    <div class="code" id="clueCode"></div>
-    <p class="small center" id="clueInstruction"></p>
-  </div>
-
-  <label class="small" for="answer">ENTER YOUR FINDING:</label>
-  <input class="answer" id="answer"
-    autocomplete="off" placeholder="TYPE YOUR ANSWER HERE">
-
-  <div class="feedback" id="feedback"></div>
-
-  <button class="btn" onclick="checkAnswer()">
-    SUBMIT EVIDENCE
-  </button>
-
-  <button class="btn secondary" onclick="showHint()">
-    REQUEST A HINT
-  </button>
-
-  <div id="hintBox" class="hint hidden"></div>
-</section>
-
-<!-- IDENTITY -->
-<section id="identity" class="hidden">
-
-  <div class="center"><span class="stamp">IDENTITY CHECK</span></div>
-
-  <h2 class="center">One final question.</h2>
-
-  <p class="type">
-    You have decoded the evidence. The clues point to one person.
-    But the investigation requires a final confirmation.
-  </p>
-
-  <div class="clue-card">
-    <p class="section-tag center">FINAL IDENTIFICATION</p>
-    <div class="code">WHO IS THE SUBJECT?</div>
-    <p class="small center">
-      Enter the first name of the individual behind this case.
-    </p>
-  </div>
-
-  <input class="answer" id="identityAnswer"
-    placeholder="ENTER FIRST NAME">
-
-  <div class="feedback" id="identityFeedback"></div>
-
-  <button class="btn" onclick="checkIdentity()">
-    CONFIRM IDENTITY
-  </button>
-</section>
-
-<!-- REVEAL -->
-<section id="reveal" class="hidden">
-
-  <div class="center"><span class="stamp">CASE CLOSED</span></div>
-
-  <h1>IDENTITY<br>CONFIRMED.</h1>
-  <p class="subtitle">SUBJECT IDENTIFIED: AFIF</p>
-
-  <hr class="rule">
-
-  <p class="type center">Well, well, well...</p>
-  <p class="type center">
-    You finally solved your own case, Boss.
-  </p>
-
-  <div class="evidence">
-    <div class="evidence-number">001</div>
-    <strong>THE MISSING DOCUMENT</strong>
-    <p class="small">
-      One last file has been recovered from the archive.
-    </p>
-  </div>
-
-  <p class="type">
-    This document is not evidence. It is personal.
-  </p>
-
-  <button class="btn" onclick="showLetter()">
-    OPEN FINAL DOCUMENT →
-  </button>
-</section>
-
-<!-- BIRTHDAY LETTER -->
-<section id="letterSection" class="hidden">
-
-  <div class="center">
-    <span class="stamp">PERSONAL DOCUMENT</span>
-  </div>
-
-  <h1>HAPPY<br>BIRTHDAY!</h1>
-  <p class="subtitle">A NOTE FOR THE SUBJECT HIMSELF</p>
-
-  <hr class="rule">
-
-  <div class="letter">
-
-    <h2>Dear Boss,</h2>
-
-    <p>
-      Well, well, well... look who finally solved his own case. 😂
-    </p>
-
-    <p><strong>Happy Birthday, Afif!</strong></p>
-
-    <p>
-      Funny how this whole thing started with two people
-      who happened to share an interest in bike culture
-      and create similar content on social media.
-    </p>
-
-    <p>
-      There was supposed to be a shoot, but somehow
-      that meeting didn't happen as planned. Eventually,
-      we did cross paths at a restaurant for a business
-      meeting about a brand. Quite an unexpected way
-      for two people to properly meet, right?
-    </p>
-
-    <p>
-      We might not have a hundred dramatic stories or
-      some movie-worthy friendship moments, but that
-      doesn't mean you're not someone worth appreciating.
-    </p>
-
-    <p>
-      And obviously, I couldn't make a detective game
-      without including our highly questionable restaurant
-      recommendation. I still don't know how XTSYCOFFEE
-      became the answer to the greatest beef burger
-      question in Multan. 😂
-    </p>
-
-    <p>
-      Jokes aside, I genuinely hope this year brings you
-      good things, exciting opportunities, success in
-      everything you're working towards and plenty of
-      reasons to be happy.
-    </p>
-
-    <p>
-      Keep being your weird, unpredictable Boss self.
-      And please, for once, recommend an actual good
-      burger place.
-    </p>
-
-    <p>
-      I'm glad our paths crossed, and I hope there are
-      plenty more good conversations, random jokes
-      and memories ahead.
-    </p>
-
-    <p><strong>Happy Birthday, Boss! ❤️</strong></p>
-
-    <div class="signature">
-      From your favourite investigator.
-    </div>
-
-  </div>
-
-  <hr class="rule">
-
-  <h2 class="center">THE EVIDENCE ARCHIVE</h2>
-
-  <p class="small center">
-    A few photographs from the case file.
-    These spaces will hold your selected pictures.
-  </p>
-
-  <div class="photo-grid">
-    <div class="polaroid">
-      <div class="photo-placeholder">
-        PHOTO EVIDENCE A<br>TO BE ADDED
-      </div>
-      <p>Exhibit A</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="photo-placeholder">
-        PHOTO EVIDENCE B<br>TO BE ADDED
-      </div>
-      <p>Exhibit B</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="photo-placeholder">
-        PHOTO EVIDENCE C<br>TO BE ADDED
-      </div>
-      <p>Exhibit C</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="photo-placeholder">
-        PHOTO EVIDENCE D<br>TO BE ADDED
-      </div>
-      <p>Exhibit D</p>
-    </div>
-  </div>
-
-  <p class="center type">Some cases are worth remembering.</p>
-  <p class="center small">END OF FILE • HAPPY BIRTHDAY, AFIF</p>
-
-  <button class="btn secondary"
-    onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    BACK TO THE TOP ↑
-  </button>
-
-</section>
-
-</main>
-
-<div class="footer">
-  ARCHIVE DIVISION • HANDLE WITH CARE • 2026
-</div>
-</div>
-
 <script>
-
-const clues = [
-
-{
-  title:"The Shared Interest",
-  story:"The first record shows two individuals connected through social media. Their content had something in common. A planned shoot was supposed to bring them together, but the meeting never happened as expected. What connected their worlds?",
-  code:"ELNH FXOWXUH",
-  instruction:"A Caesar cipher was used. Every letter has been moved THREE places forward. Reverse the shift to recover the original words.",
-  answer:"BIKE CULTURE",
-  hint:"Move each letter three places BACK in the alphabet. E becomes B. L becomes I."
-},
-
-{
-  title:"The Suspicious Recommendation",
-  story:"The next clue concerns a restaurant meeting and a highly questionable beef burger recommendation in Multan. An anonymous witness has encrypted the name of the restaurant. Apparently, this detail is unforgettable.",
-  code:"AWVBFRIIHH",
-  instruction:"The same encryption method was used. Reverse the three-letter shift. Which restaurant name appears?",
-  answer:"XTSYCOFFEE",
-  hint:"A becomes X when you move three letters backwards. Decode each letter one by one."
-},
-
-{
-  title:"The Alias",
-  story:"The final recovered note contains four numbers. Investigators believe they represent a familiar nickname. Every letter has been assigned a number according to its position in the alphabet.",
-  code:"2 - 15 - 19 - 19",
-  instruction:"A = 1, B = 2, C = 3 ... Decode the four numbers.",
-  answer:"BOSS",
-  hint:"2 = B. 15 = O. Decode the remaining two numbers the same way."
-}
-
-];
-
-let current=0;
-
-function show(id){
-  ["intro","game","identity","reveal","letterSection"].forEach(x=>{
-    document.getElementById(x).classList.add("hidden");
-  });
-
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function startGame(){
-  current=0;
-  loadClue();
-  show("game");
-}
-
-function loadClue(){
-
-  const c=clues[current];
-
-  document.getElementById("stageCount").textContent=
-    "EVIDENCE 0"+(current+1)+" / 03";
-
-  document.getElementById("progressBar").style.width=
-    (current/3*100)+"%";
-
-  document.getElementById("clueTitle").textContent=c.title;
-  document.getElementById("clueStory").textContent=c.story;
-  document.getElementById("clueCode").textContent=c.code;
-  document.getElementById("clueInstruction").textContent=c.instruction;
-
-  document.getElementById("answer").value="";
-  document.getElementById("feedback").textContent="";
-  document.getElementById("feedback").className="feedback";
-
-  document.getElementById("hintBox").classList.add("hidden");
-}
-
-function showHint(){
-
-  const box=document.getElementById("hintBox");
-
-  box.textContent="INVESTIGATOR'S NOTE: "+clues[current].hint;
-  box.classList.remove("hidden");
-}
-
-function checkAnswer(){
-
-  const input=document.getElementById("answer")
-    .value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
-
-  const expected=clues[current].answer
-    .replace(/[^A-Z0-9]/g,"");
-
-  const feedback=document.getElementById("feedback");
-
-  if(input===expected){
-
-    feedback.textContent="Correct! Evidence verified. Proceeding...";
-    feedback.className="feedback good";
-
-    setTimeout(()=>{
-      current++;
-
-      if(current<clues.length){
-        loadClue();
-      }else{
-        document.getElementById("progressBar").style.width="100%";
-        show("identity");
-      }
-    },1400);
-
-  }else{
-
-    feedback.textContent=
-      "Incorrect finding. Re-examine the evidence, Detective.";
-
-    feedback.className="feedback bad";
-  }
-}
-
-function checkIdentity(){
-
-  const val=document.getElementById("identityAnswer")
-    .value.trim().toUpperCase();
-
-  const feedback=document.getElementById("identityFeedback");
-
-  if(val==="AFIF"){
-
-    feedback.textContent="Identity verified. Case closed.";
-    feedback.className="feedback good";
-
-    setTimeout(()=>show("reveal"),1200);
-
-  }else{
-
-    feedback.textContent="Identity mismatch. Check the evidence again.";
-    feedback.className="feedback bad";
-  }
-}
-
-function showLetter(){
-  show("letterSection");
-}
-
-document.getElementById("answer").addEventListener("keydown",e=>{
-  if(e.key==="Enter")checkAnswer();
-});
-
-document.getElementById("identityAnswer").addEventListener("keydown",e=>{
-  if(e.key==="Enter")checkIdentity();
-});
-
+(() => {
+  const $ = id => document.getElementById(id);
+  let xp=0, soundOn=true, audioCtx=null, musicTimer=null, musicStep=0, player="BOSS", reactionRound=0, reactionTimes=[], reactionState="idle", reactionTimer=null, reactionStart=0, memoryMoves=0, memoryMatched=0, memoryLock=false, hiddenFound=new Set(), hiddenSeconds=45, hiddenTimer=null, quizIndex=0, quizScore=0, quizLocked=false;
+  const screens=["start","brief","reaction","memory","hidden","quiz","victory","letterScreen"];
+  function show(id){screens.forEach(s=>$(s).classList.toggle("active",s===id));window.scrollTo({top:0,behavior:"smooth"});}
+  function audio(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}catch(e){return null}}
+  function tone(freq=440,duration=.09,type="square",volume=.045){const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration);}
+  function startMusic(){if(!soundOn||musicTimer)return;const notes=[196,0,294,0,330,294,0,247,196,0,392,0,330,294,247,0];musicTimer=setInterval(()=>{if(!soundOn)return;const n=notes[musicStep%notes.length];musicStep++;if(n)tone(n,.12,"square",.012);},190);}
+  function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+  function sfx(name){if(!soundOn)return;if(name==="click")tone(520,.05);if(name==="good"){tone(660,.08);setTimeout(()=>tone(880,.12),90)}if(name==="bad")tone(150,.2,"sawtooth");if(name==="win"){[523,659,784,1046].forEach((n,i)=>setTimeout(()=>tone(n,.16),i*110))}}
+  $("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"♫ SOUND: ON":"♫ SOUND: OFF";if(soundOn){audio();tone(600,.08);startMusic()}else{stopMusic()}};
+  function updateXP(){ $("xpA").textContent=xp;$("progressA").style.width=(xp/1000*100)+"%"; }
+  function award(points){xp=Math.min(1000,xp+points);updateXP();sfx("good");}
+  function startGame(){audio();startMusic();player=($("playerName").value.trim()||"BOSS").toUpperCase().slice(0,18);$("welcomeText").textContent=`Welcome, ${player}. Your mission: survive four levels and unlock the final birthday file.`;sfx("win");show("brief");}
+  $("startBtn").onclick=startGame;$("level1Btn").onclick=()=>{show("reaction");resetReaction();};
+  function resetReaction(){reactionRound=0;reactionTimes=[];reactionState="idle";$("roundNo").textContent="0/3";$("bestTime").textContent="—";$("reactionText").textContent="READY?";$("signal").className="signal";$("reactionBtn").textContent="START ROUND 1";$("reactionHint").textContent="Do not tap until the light turns green.";$("reactionFeedback").textContent="";}
+  function reactionTap(){if(reactionState==="waiting"){clearTimeout(reactionTimer);reactionState="early";$("signal").classList.add("early");$("reactionText").textContent="TOO EARLY!";$("reactionFeedback").textContent="False start! Focus, Boss.";$("reactionBtn").textContent="TRY THIS ROUND AGAIN";sfx("bad");return;}if(reactionState==="go"){const ms=Math.round(performance.now()-reactionStart);reactionTimes.push(ms);reactionRound++;reactionState="done";$("signal").className="signal";$("reactionText").textContent=ms+" ms";$("roundNo").textContent=reactionRound+"/3";$("bestTime").textContent=Math.min(...reactionTimes)+" ms";$("reactionFeedback").textContent=ms<250?"Lightning reflexes!":ms<400?"Pretty quick!":"Your finger took the scenic route.";sfx("good");$("reactionBtn").textContent=reactionRound<3?"START ROUND "+(reactionRound+1):"COMPLETE LEVEL";return;}if(reactionState==="early"){reactionState="done";$("signal").className="signal";$("reactionText").textContent="READY?";$("reactionBtn").textContent="TRY ROUND "+(reactionRound+1);return;}if(reactionState==="done"&&reactionRound>=3){const avg=reactionTimes.reduce((a,b)=>a+b,0)/3;award(avg<260?250:avg<380?220:180);show("memory");startMemory();return;}if(reactionState==="done"){reactionState="idle";}if(reactionState==="idle"){reactionState="waiting";$("reactionText").textContent="WAIT...";$("reactionBtn").textContent="WAIT FOR GREEN";$("reactionFeedback").textContent="";reactionTimer=setTimeout(()=>{if(reactionState!=="waiting")return;reactionState="go";$("signal").className="signal go";$("reactionText").textContent="TAP NOW!";$("reactionBtn").textContent="TAP!";reactionStart=performance.now();sfx("good");},1200+Math.random()*2400);}}
+  $("reactionBtn").onclick=reactionTap;$("signal").onclick=reactionTap;
+  const symbols=["👾","🚀","🎮","💎","👾","🚀","🎮","💎"];
+  function startMemory(){memoryMoves=0;memoryMatched=0;memoryLock=true;$("moves").textContent="0";$("matches").textContent="0";$("memoryFeedback").textContent="Memorize the symbols!";$("memoryContinue").classList.add("hidden");const arr=[...symbols].sort(()=>Math.random()-.5);$("memoryGrid").innerHTML="";arr.forEach((sym,i)=>{const b=document.createElement("button");b.className="memory-card revealed";b.textContent=sym;b.dataset.sym=sym;b.dataset.index=i;b.onclick=()=>flipCard(b);$("memoryGrid").appendChild(b)});setTimeout(()=>{document.querySelectorAll(".memory-card").forEach(b=>{if(!b.classList.contains("matched")){b.classList.remove("revealed");b.textContent="?"}});memoryLock=false;$("memoryFeedback").textContent="Go! Find the matching pairs.";},1700);}
+  let firstCard=null;
+  function flipCard(card){if(memoryLock||card.classList.contains("revealed")||card.classList.contains("matched"))return;card.classList.add("revealed");card.textContent=card.dataset.sym;sfx("click");if(!firstCard){firstCard=card;return;}memoryMoves++;$("moves").textContent=memoryMoves;const second=card;memoryLock=true;if(firstCard.dataset.sym===second.dataset.sym){firstCard.classList.add("matched");second.classList.add("matched");firstCard=null;memoryMatched++;$("matches").textContent=memoryMatched;sfx("good");memoryLock=false;if(memoryMatched===4){$("memoryFeedback").textContent="Memory unlocked. Not bad, Boss.";award(memoryMoves<=10?250:memoryMoves<=14?220:180);$("memoryContinue").classList.remove("hidden");}}else{const a=firstCard;firstCard=null;setTimeout(()=>{a.classList.remove("revealed");a.textContent="?";second.classList.remove("revealed");second.textContent="?";memoryLock=false;},650);if(memoryMoves>=18){$("memoryFeedback").textContent="Move limit reached. The arcade grants a retry.";setTimeout(startMemory,1000);}}}
+  $("memoryContinue").onclick=()=>{show("hidden");startHidden();};
+  function startHidden(){hiddenFound=new Set();hiddenSeconds=45;$("foundCount").textContent="0";$("hiddenTime").textContent=hiddenSeconds;$("hiddenContinue").classList.add("hidden");$("hiddenFeedback").textContent="Find the key, star and trophy!";document.querySelectorAll(".hidden-item").forEach(b=>{b.style.visibility="visible";b.onclick=()=>{if(hiddenFound.has(b.dataset.item))return;hiddenFound.add(b.dataset.item);b.style.visibility="hidden";$("foundCount").textContent=hiddenFound.size;sfx("good");$("hiddenFeedback").textContent=["A key!","A star!","The trophy!"][hiddenFound.size-1];if(hiddenFound.size===3){clearInterval(hiddenTimer);award(250);$("hiddenFeedback").textContent="All objects found. Secret code recovered: 999."; $("hiddenContinue").classList.remove("hidden");}}});clearInterval(hiddenTimer);hiddenTimer=setInterval(()=>{hiddenSeconds--;$("hiddenTime").textContent=hiddenSeconds;if(hiddenSeconds<=0){clearInterval(hiddenTimer);if(hiddenFound.size<3){$("hiddenFeedback").textContent="Time's up! The arcade gives you another 30 seconds.";hiddenSeconds=30;startHiddenTimerOnly();}}},1000);}
+  function startHiddenTimerOnly(){hiddenTimer=setInterval(()=>{hiddenSeconds--;$("hiddenTime").textContent=hiddenSeconds;if(hiddenSeconds<=0){clearInterval(hiddenTimer);$("hiddenFeedback").textContent="The arcade has extended your search. Take your time.";hiddenSeconds=30;startHiddenTimerOnly();}},1000);}
+  $("hiddenContinue").onclick=()=>{show("quiz");startQuiz();};
+  const questions=[
+    {q:"You have one match and enter a dark room with a candle, a lamp and a fireplace. What do you light first?",a:["The candle","The lamp","The match","The fireplace"],c:2,why:"You need to light the match first. Without it, the others stay dark."},
+    {q:"What gets wetter the more it dries?",a:["A towel","A sponge","A cloud","A river"],c:0,why:"A towel absorbs water while drying something else."},
+    {q:"A plane crashes exactly on the border of two countries. Where do they bury the survivors?",a:["Country A","Country B","At the border","They don't"],c:3,why:"Survivors are alive. You don't bury them. Nice try."},
+    {q:"Which weighs more: one kilogram of pixels or one kilogram of potatoes?",a:["Pixels","Potatoes","They weigh the same","Depends on the screen"],c:2,why:"One kilogram is one kilogram. The screen cannot change the weight."},
+    {q:"You overtake the person in second place during a race. What position are you in now?",a:["First","Second","Third","Last"],c:1,why:"You take the position of the person you passed: second place."}
+  ];
+  function startQuiz(){quizIndex=0;quizScore=0;quizLocked=false;renderQuestion();}
+  function renderQuestion(){$("qNo").textContent=quizIndex+1;$("qScore").textContent=quizScore;$("quizProgress").style.width=(quizIndex/questions.length*100)+"%";$("questionText").textContent=questions[quizIndex].q;$("quizFeedback").textContent="";$("nextQuestion").classList.add("hidden");$("quizOptions").innerHTML="";quizLocked=false;questions[quizIndex].a.forEach((ans,i)=>{const b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+". "+ans;b.onclick=()=>answerQuiz(i,b);$("quizOptions").appendChild(b);});}
+  function answerQuiz(i,btn){if(quizLocked)return;quizLocked=true;const q=questions[quizIndex];const buttons=[...$("quizOptions").children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.style.borderColor="var(--green)";});if(i===q.c){quizScore++;btn.style.background="#31502b";$("quizFeedback").textContent="CORRECT! "+q.why;sfx("good");}else{btn.style.borderColor="#ff658d";$("quizFeedback").textContent="NOT QUITE. "+q.why;sfx("bad");}$("qScore").textContent=quizScore;$("nextQuestion").textContent=quizIndex===4?"FINISH LEVEL →":"NEXT QUESTION →";$("nextQuestion").classList.remove("hidden");}
+  $("nextQuestion").onclick=()=>{if(quizIndex<4){quizIndex++;renderQuestion();}else{award(quizScore*50);show("victory");finishGame();}};
+  function finishGame(){const rank=xp>=800?"LEGENDARY BOSS":xp>=600?"ELITE PLAYER":xp>=400?"CASUAL GAMER":"ROOKIE PLAYER";$("rankTitle").textContent=rank;$("finalXP").textContent=xp;$("rankMessage").textContent=xp>=800?"The arcade bows to your greatness. Access granted.": "You made it to the end. The arcade respects persistence. Access granted."; $("progressFinal").style.width=(xp/1000*100)+"%";sfx("win");}
+  $("revealBtn").onclick=()=>{show("letterScreen");sfx("win");};
+  $("replayBtn").onclick=()=>{xp=0;updateXP();clearInterval(hiddenTimer);clearTimeout(reactionTimer);resetReaction();show("start");};
+})();
 </script>
 </body>
 </html>
