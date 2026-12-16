@@ -5,44 +5,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case File 001 | The Boss Investigation</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 
-:root {
+:root{
   --paper:#ead9b8;
-  --paper-light:#f5e9d2;
+  --light:#f5e9d2;
   --ink:#34251b;
   --brown:#76543b;
   --red:#9e392d;
-  --muted:#94795c;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
+  padding:20px 12px 40px;
   color:var(--ink);
   font-family:'Courier Prime',monospace;
   background:
-    radial-gradient(ellipse at 20% 20%,#70573b 0%,transparent 45%),
-    radial-gradient(ellipse at 80% 80%,#3a2a20 0%,transparent 50%),
-    #493628;
-  padding:20px 12px 50px;
+  radial-gradient(ellipse at 20% 20%,#70573b,transparent 45%),
+  radial-gradient(ellipse at 80% 80%,#3a2a20,transparent 50%),
+  #493628;
 }
 button,input{font:inherit}
 button{cursor:pointer}
 .shell{max-width:760px;margin:auto}
-.topline{
+.topline,.footer{
   color:#e4cfaa;
-  display:flex;justify-content:space-between;
-  font-size:10px;letter-spacing:2px;
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  letter-spacing:2px;
   margin:0 5px 12px;
 }
+.footer{display:block;text-align:center;margin-top:18px}
 .paper{
   position:relative;
   background:
-    radial-gradient(ellipse at 10% 15%,#fff5d4 0%,transparent 50%),
-    radial-gradient(ellipse at 90% 90%,#d0b58d 0%,transparent 55%),
-    var(--paper);
+  radial-gradient(ellipse at 10% 15%,#fff5d4,transparent 50%),
+  radial-gradient(ellipse at 90% 90%,#d0b58d,transparent 55%),
+  var(--paper);
   padding:clamp(22px,6vw,54px);
   box-shadow:0 12px 35px #160e0b88;
   border:1px solid #c5a982;
@@ -50,7 +53,8 @@ button{cursor:pointer}
 }
 .paper:before{
   content:"";
-  position:absolute;inset:9px;
+  position:absolute;
+  inset:9px;
   border:1px solid #a98b67;
   pointer-events:none;
 }
@@ -85,119 +89,169 @@ h2{font-size:clamp(25px,6vw,37px)}
 .rule{border:0;border-top:1px solid #aa8c68;margin:25px 0}
 .type{
   font-family:'Special Elite',serif;
-  font-size:17px;line-height:1.8;
+  font-size:17px;
+  line-height:1.8;
 }
 .small{font-size:11px;line-height:1.7;color:var(--brown)}
 .center{text-align:center}
 .metadata{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:12px;margin:30px 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:30px 0;
 }
 .meta{
-  border:1px solid #b69a75;padding:12px;
-  font-size:11px;line-height:1.8;
+  border:1px solid #b69a75;
+  padding:12px;
+  font-size:11px;
+  line-height:1.8;
 }
-.meta strong{display:block;color:var(--red);letter-spacing:1px}
+.meta strong{
+  display:block;
+  color:var(--red);
+  letter-spacing:1px;
+}
 .btn{
-  display:block;width:100%;max-width:340px;
-  margin:22px auto 0;padding:15px 18px;
-  background:var(--ink);color:var(--paper-light);
+  display:block;
+  width:100%;
+  max-width:340px;
+  margin:22px auto 0;
+  padding:15px 18px;
+  background:var(--ink);
+  color:var(--light);
   border:1px solid var(--ink);
-  letter-spacing:2px;font-weight:bold;
-  font-size:12px;transition:.2s;
+  letter-spacing:2px;
+  font-weight:bold;
+  font-size:12px;
+  transition:.2s;
 }
 .btn:hover{background:var(--red);border-color:var(--red)}
 .btn.secondary{
-  background:transparent;color:var(--ink);
+  background:transparent;
+  color:var(--ink);
   border:1px solid #987653;
 }
 .btn.secondary:hover{background:#d8c29f}
 .section-tag{
-  color:var(--red);font-size:10px;
-  letter-spacing:2px;font-weight:bold;
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
 }
 .progress{
-  height:5px;background:#c6ad89;margin:12px 0 28px;
+  height:5px;
+  background:#c6ad89;
+  margin:12px 0 28px;
 }
-.progress span{display:block;height:100%;background:var(--red);width:0;transition:.3s}
+.progress span{
+  display:block;
+  height:100%;
+  background:var(--red);
+  width:0;
+  transition:.3s;
+}
 .clue-card{
   background:#ddc7a2;
   border:1px solid #b99a70;
-  padding:20px;margin:22px 0;
+  padding:20px;
+  margin:22px 0;
   box-shadow:3px 4px 0 #b49a75;
 }
 .code{
   font-family:'Special Elite',serif;
   font-size:clamp(27px,7vw,43px);
-  text-align:center;letter-spacing:5px;
-  margin:22px 0;color:#38251b;
+  text-align:center;
+  letter-spacing:5px;
+  margin:22px 0;
   overflow-wrap:anywhere;
 }
 .answer{
-  display:block;width:100%;
+  display:block;
+  width:100%;
   background:#f4e8d2;
   border:1px solid #987653;
-  padding:15px;font-size:16px;
-  color:var(--ink);outline:none;
+  padding:15px;
+  font-size:16px;
+  color:var(--ink);
+  outline:none;
   text-transform:uppercase;
 }
 .answer:focus{border:2px solid var(--red)}
 .feedback{
-  min-height:25px;text-align:center;
-  font-size:12px;margin-top:14px;
+  min-height:25px;
+  text-align:center;
+  font-size:12px;
+  margin-top:14px;
   font-weight:bold;
 }
 .feedback.bad{color:#a22e25}
 .feedback.good{color:#35603d}
 .hint{
-  background:#e5d2ae;padding:13px;
-  font-size:12px;line-height:1.7;
+  background:#e5d2ae;
+  padding:13px;
+  font-size:12px;
+  line-height:1.7;
   border-left:3px solid var(--red);
   margin-top:14px;
 }
 .evidence{
   border:1px dashed #987653;
-  padding:17px;margin:15px 0;
-  text-align:center;background:#e3d0ae;
+  padding:17px;
+  margin:15px 0;
+  text-align:center;
+  background:#e3d0ae;
 }
 .evidence-number{
   font-family:'Special Elite';
-  font-size:32px;color:var(--red);
+  font-size:32px;
+  color:var(--red);
 }
 .photo-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:16px;margin:25px 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin:25px 0;
 }
 .polaroid{
-  background:#f5ead7;padding:10px 10px 25px;
+  background:#f5ead7;
+  padding:10px 10px 25px;
   box-shadow:2px 4px 9px #5b412955;
   transform:rotate(-2deg);
   min-width:0;
 }
 .polaroid:nth-child(even){transform:rotate(2deg)}
 .photo-placeholder{
-  aspect-ratio:1/1;background:#d6c09d;
+  aspect-ratio:1/1;
+  background:#d6c09d;
   border:1px dashed #9c7e57;
-  display:flex;align-items:center;
-  justify-content:center;text-align:center;
-  padding:12px;font-size:11px;color:#76543b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  font-size:11px;
+  color:#76543b;
 }
 .polaroid p{
-  font-family:'Special Elite';font-size:12px;
-  text-align:center;margin:13px 0 0;
+  font-family:'Special Elite';
+  font-size:12px;
+  text-align:center;
+  margin:13px 0 0;
 }
 .letter{
-  background:#f5e9d2;padding:25px;
+  background:#f5e9d2;
+  padding:25px;
   border:1px solid #c3a47b;
   box-shadow:inset 0 0 35px #cdb58d66;
   font-family:'Cormorant Garamond',serif;
-  font-size:19px;line-height:1.65;
+  font-size:19px;
+  line-height:1.65;
 }
 .letter h2{text-align:center;font-size:32px}
-.signature{font-family:'Special Elite';font-size:16px;margin-top:25px}
-.footer{
-  color:#dfc8a5;text-align:center;
-  font-size:10px;letter-spacing:2px;margin-top:18px;
+.signature{
+  font-family:'Special Elite';
+  font-size:16px;
+  margin-top:25px;
 }
 @media(max-width:420px){
   body{padding:12px 8px 35px}
@@ -208,167 +262,334 @@ h2{font-size:clamp(25px,6vw,37px)}
 }
 </style>
 </head>
+
 <body>
 <div class="shell">
-  <div class="topline">
-    <span>PRIVATE INVESTIGATION UNIT</span>
-    <span>FILE NO. 001</span>
+
+<div class="topline">
+  <span>PRIVATE INVESTIGATION UNIT</span>
+  <span>FILE NO. 001</span>
+</div>
+
+<main class="paper">
+
+<!-- OPENING -->
+<section id="intro">
+  <div class="center">
+    <span class="stamp">CLASSIFIED</span>
   </div>
 
-  <main class="paper">
+  <h1>THE BOSS<br>INVESTIGATION</h1>
+  <p class="subtitle">A CLASSIFIED CASE • ESTABLISHED 2026</p>
 
-    <!-- INTRO -->
-    <section id="intro">
-      <div class="center"><span class="stamp">CLASSIFIED</span></div>
-      <h1>THE BOSS<br>INVESTIGATION</h1>
-      <p class="subtitle">A CLASSIFIED CASE • ESTABLISHED 2026</p>
-      <hr class="rule">
-      <p class="type">To the assigned detective,</p>
-      <p class="type">
-        An unusual case has landed on this desk. A certain individual
-        has been connected to a chain of suspicious events.
-      </p>
-      <p class="type">
-        His identity has been concealed. Several pieces of evidence
-        have been recovered. Your task is to connect the dots.
-      </p>
-      <div class="metadata">
-        <div class="meta"><strong>CASE STATUS</strong>Unsolved</div>
-        <div class="meta"><strong>DIFFICULTY</strong>Classified</div>
-        <div class="meta"><strong>SUBJECT</strong>Unknown</div>
-        <div class="meta"><strong>MISSION</strong>Identify the person</div>
-      </div>
-      <p class="center small">Three encrypted clues. One final identity. A document you were never supposed to find.</p>
-      <button class="btn" onclick="startGame()">ACCEPT INVESTIGATION →</button>
-    </section>
+  <hr class="rule">
 
-    <!-- PUZZLES -->
-    <section id="game" class="hidden">
-      <div class="section-tag">CONFIDENTIAL INVESTIGATION</div>
-      <div class="progress"><span id="progressBar"></span></div>
-      <p class="small" id="stageCount">EVIDENCE 01 / 03</p>
-      <h2 id="clueTitle"></h2>
-      <p class="type" id="clueStory"></p>
-      <div class="clue-card">
-        <div class="section-tag center">RECOVERED EVIDENCE</div>
-        <div class="code" id="clueCode"></div>
-        <p class="small center" id="clueInstruction"></p>
-      </div>
-      <label class="small" for="answer">ENTER YOUR FINDING:</label>
-      <input class="answer" id="answer" autocomplete="off" placeholder="TYPE YOUR ANSWER HERE">
-      <div class="feedback" id="feedback"></div>
-      <button class="btn" onclick="checkAnswer()">SUBMIT EVIDENCE</button>
-      <button class="btn secondary" onclick="showHint()">REQUEST A HINT</button>
-      <div id="hintBox" class="hint hidden"></div>
-    </section>
+  <p class="type">To the assigned detective,</p>
 
-    <!-- FINAL IDENTITY -->
-    <section id="identity" class="hidden">
-      <div class="center"><span class="stamp">IDENTITY CHECK</span></div>
-      <h2 class="center">One final question.</h2>
-      <p class="type">You have decoded the evidence. The clues point to one person. But the investigation requires a final confirmation.</p>
-      <div class="clue-card">
-        <p class="section-tag center">FINAL IDENTIFICATION</p>
-        <div class="code">WHO IS THE SUBJECT?</div>
-        <p class="small center">Enter the first name of the individual behind this case.</p>
-      </div>
-      <input class="answer" id="identityAnswer" placeholder="ENTER FIRST NAME">
-      <div class="feedback" id="identityFeedback"></div>
-      <button class="btn" onclick="checkIdentity()">CONFIRM IDENTITY</button>
-    </section>
+  <p class="type">
+    Two individuals. One shared interest. A digital trail
+    connecting their worlds.
+  </p>
 
-    <!-- REVEAL -->
-    <section id="reveal" class="hidden">
-      <div class="center"><span class="stamp">CASE CLOSED</span></div>
-      <h1>IDENTITY<br>CONFIRMED.</h1>
-      <p class="subtitle">SUBJECT IDENTIFIED: AFIF</p>
-      <hr class="rule">
-      <p class="type center">Well, well, well...</p>
-      <p class="type center">You finally solved your own case, Boss.</p>
-      <div class="evidence">
-        <div class="evidence-number">001</div>
-        <strong>THE MISSING DOCUMENT</strong>
-        <p class="small">One last file has been recovered from the archive.</p>
-      </div>
-      <p class="type">This document is not evidence. It is personal.</p>
-      <button class="btn" onclick="showLetter()">OPEN FINAL DOCUMENT →</button>
-    </section>
+  <p class="type">
+    A planned shoot that never happened as expected.
+    A restaurant meeting that eventually brought them
+    face to face. And a series of suspicious events that
+    followed.
+  </p>
 
-    <!-- LETTER -->
-    <section id="letterSection" class="hidden">
-      <div class="center"><span class="stamp">PERSONAL DOCUMENT</span></div>
-      <h1>HAPPY<br>BIRTHDAY!</h1>
-      <p class="subtitle">A NOTE FOR THE SUBJECT HIMSELF</p>
-      <hr class="rule">
-      <div class="letter">
-        <h2>Dear Boss,</h2>
-        <p>Well, well, well... look who finally solved his own case. 😂</p>
-        <p><strong>Happy Birthday, Afif!</strong></p>
-        <p>Funny how this whole thing started with a brand launch, some marketing discussions and work-related conversations. Neither of us probably expected that a professional connection would turn into this kind of friendship.</p>
-        <p>We might not have a hundred dramatic stories or some movie-worthy friendship moments, but that doesn't mean you're not someone worth appreciating.</p>
-        <p>And obviously, I couldn't make a detective game without including our highly questionable restaurant recommendation. I still don't know how XTSYCOFFEE became the answer to the greatest beef burger question in Multan. 😂</p>
-        <p>Jokes aside, I genuinely hope this year brings you good things, exciting opportunities, success in everything you're working towards and plenty of reasons to be happy.</p>
-        <p>Keep being your weird, unpredictable Boss self. And please, for once, recommend an actual good burger place.</p>
-        <p>I'm glad our paths crossed, and I hope there are plenty more good conversations, random jokes and memories ahead.</p>
-        <p><strong>Happy Birthday, Boss! ❤️</strong></p>
-        <div class="signature">From your favourite investigator.</div>
-      </div>
-      <hr class="rule">
-      <h2 class="center">THE EVIDENCE ARCHIVE</h2>
-      <p class="small center">A few photographs from the case file. These spaces will hold your selected pictures.</p>
-      <div class="photo-grid">
-        <div class="polaroid"><div class="photo-placeholder">PHOTO EVIDENCE A<br>TO BE ADDED</div><p>Exhibit A</p></div>
-        <div class="polaroid"><div class="photo-placeholder">PHOTO EVIDENCE B<br>TO BE ADDED</div><p>Exhibit B</p></div>
-        <div class="polaroid"><div class="photo-placeholder">PHOTO EVIDENCE C<br>TO BE ADDED</div><p>Exhibit C</p></div>
-        <div class="polaroid"><div class="photo-placeholder">PHOTO EVIDENCE D<br>TO BE ADDED</div><p>Exhibit D</p></div>
-      </div>
-      <p class="center type">Some cases are worth remembering.</p>
-      <p class="center small">END OF FILE • HAPPY BIRTHDAY, AFIF</p>
-      <button class="btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">BACK TO THE TOP ↑</button>
-    </section>
+  <p class="type">
+    Your mission is to investigate the evidence and
+    uncover the identity of the individual at the centre
+    of this case.
+  </p>
 
-  </main>
-  <div class="footer">ARCHIVE DIVISION • HANDLE WITH CARE • 2026</div>
+  <div class="metadata">
+    <div class="meta"><strong>CASE STATUS</strong>Unsolved</div>
+    <div class="meta"><strong>DIFFICULTY</strong>Classified</div>
+    <div class="meta"><strong>SUBJECT</strong>Unknown</div>
+    <div class="meta"><strong>MISSION</strong>Identify the person</div>
+  </div>
+
+  <p class="center small">
+    Three encrypted clues. One final identity.
+    A document you were never supposed to find.
+  </p>
+
+  <button class="btn" onclick="startGame()">
+    ACCEPT INVESTIGATION →
+  </button>
+</section>
+
+<!-- CLUE GAME -->
+<section id="game" class="hidden">
+
+  <div class="section-tag">CONFIDENTIAL INVESTIGATION</div>
+  <div class="progress"><span id="progressBar"></span></div>
+
+  <p class="small" id="stageCount">EVIDENCE 01 / 03</p>
+
+  <h2 id="clueTitle"></h2>
+  <p class="type" id="clueStory"></p>
+
+  <div class="clue-card">
+    <div class="section-tag center">RECOVERED EVIDENCE</div>
+    <div class="code" id="clueCode"></div>
+    <p class="small center" id="clueInstruction"></p>
+  </div>
+
+  <label class="small" for="answer">ENTER YOUR FINDING:</label>
+  <input class="answer" id="answer"
+    autocomplete="off" placeholder="TYPE YOUR ANSWER HERE">
+
+  <div class="feedback" id="feedback"></div>
+
+  <button class="btn" onclick="checkAnswer()">
+    SUBMIT EVIDENCE
+  </button>
+
+  <button class="btn secondary" onclick="showHint()">
+    REQUEST A HINT
+  </button>
+
+  <div id="hintBox" class="hint hidden"></div>
+</section>
+
+<!-- IDENTITY -->
+<section id="identity" class="hidden">
+
+  <div class="center"><span class="stamp">IDENTITY CHECK</span></div>
+
+  <h2 class="center">One final question.</h2>
+
+  <p class="type">
+    You have decoded the evidence. The clues point to one person.
+    But the investigation requires a final confirmation.
+  </p>
+
+  <div class="clue-card">
+    <p class="section-tag center">FINAL IDENTIFICATION</p>
+    <div class="code">WHO IS THE SUBJECT?</div>
+    <p class="small center">
+      Enter the first name of the individual behind this case.
+    </p>
+  </div>
+
+  <input class="answer" id="identityAnswer"
+    placeholder="ENTER FIRST NAME">
+
+  <div class="feedback" id="identityFeedback"></div>
+
+  <button class="btn" onclick="checkIdentity()">
+    CONFIRM IDENTITY
+  </button>
+</section>
+
+<!-- REVEAL -->
+<section id="reveal" class="hidden">
+
+  <div class="center"><span class="stamp">CASE CLOSED</span></div>
+
+  <h1>IDENTITY<br>CONFIRMED.</h1>
+  <p class="subtitle">SUBJECT IDENTIFIED: AFIF</p>
+
+  <hr class="rule">
+
+  <p class="type center">Well, well, well...</p>
+  <p class="type center">
+    You finally solved your own case, Boss.
+  </p>
+
+  <div class="evidence">
+    <div class="evidence-number">001</div>
+    <strong>THE MISSING DOCUMENT</strong>
+    <p class="small">
+      One last file has been recovered from the archive.
+    </p>
+  </div>
+
+  <p class="type">
+    This document is not evidence. It is personal.
+  </p>
+
+  <button class="btn" onclick="showLetter()">
+    OPEN FINAL DOCUMENT →
+  </button>
+</section>
+
+<!-- BIRTHDAY LETTER -->
+<section id="letterSection" class="hidden">
+
+  <div class="center">
+    <span class="stamp">PERSONAL DOCUMENT</span>
+  </div>
+
+  <h1>HAPPY<br>BIRTHDAY!</h1>
+  <p class="subtitle">A NOTE FOR THE SUBJECT HIMSELF</p>
+
+  <hr class="rule">
+
+  <div class="letter">
+
+    <h2>Dear Boss,</h2>
+
+    <p>
+      Well, well, well... look who finally solved his own case. 😂
+    </p>
+
+    <p><strong>Happy Birthday, Afif!</strong></p>
+
+    <p>
+      Funny how this whole thing started with two people
+      who happened to share an interest in bike culture
+      and create similar content on social media.
+    </p>
+
+    <p>
+      There was supposed to be a shoot, but somehow
+      that meeting didn't happen as planned. Eventually,
+      we did cross paths at a restaurant for a business
+      meeting about a brand. Quite an unexpected way
+      for two people to properly meet, right?
+    </p>
+
+    <p>
+      We might not have a hundred dramatic stories or
+      some movie-worthy friendship moments, but that
+      doesn't mean you're not someone worth appreciating.
+    </p>
+
+    <p>
+      And obviously, I couldn't make a detective game
+      without including our highly questionable restaurant
+      recommendation. I still don't know how XTSYCOFFEE
+      became the answer to the greatest beef burger
+      question in Multan. 😂
+    </p>
+
+    <p>
+      Jokes aside, I genuinely hope this year brings you
+      good things, exciting opportunities, success in
+      everything you're working towards and plenty of
+      reasons to be happy.
+    </p>
+
+    <p>
+      Keep being your weird, unpredictable Boss self.
+      And please, for once, recommend an actual good
+      burger place.
+    </p>
+
+    <p>
+      I'm glad our paths crossed, and I hope there are
+      plenty more good conversations, random jokes
+      and memories ahead.
+    </p>
+
+    <p><strong>Happy Birthday, Boss! ❤️</strong></p>
+
+    <div class="signature">
+      From your favourite investigator.
+    </div>
+
+  </div>
+
+  <hr class="rule">
+
+  <h2 class="center">THE EVIDENCE ARCHIVE</h2>
+
+  <p class="small center">
+    A few photographs from the case file.
+    These spaces will hold your selected pictures.
+  </p>
+
+  <div class="photo-grid">
+    <div class="polaroid">
+      <div class="photo-placeholder">
+        PHOTO EVIDENCE A<br>TO BE ADDED
+      </div>
+      <p>Exhibit A</p>
+    </div>
+
+    <div class="polaroid">
+      <div class="photo-placeholder">
+        PHOTO EVIDENCE B<br>TO BE ADDED
+      </div>
+      <p>Exhibit B</p>
+    </div>
+
+    <div class="polaroid">
+      <div class="photo-placeholder">
+        PHOTO EVIDENCE C<br>TO BE ADDED
+      </div>
+      <p>Exhibit C</p>
+    </div>
+
+    <div class="polaroid">
+      <div class="photo-placeholder">
+        PHOTO EVIDENCE D<br>TO BE ADDED
+      </div>
+      <p>Exhibit D</p>
+    </div>
+  </div>
+
+  <p class="center type">Some cases are worth remembering.</p>
+  <p class="center small">END OF FILE • HAPPY BIRTHDAY, AFIF</p>
+
+  <button class="btn secondary"
+    onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    BACK TO THE TOP ↑
+  </button>
+
+</section>
+
+</main>
+
+<div class="footer">
+  ARCHIVE DIVISION • HANDLE WITH CARE • 2026
+</div>
 </div>
 
 <script>
+
 const clues = [
-  {
-    title:"The First Connection",
-    story:"The investigation begins with an old record. It mentions a business idea involving children's products. Somewhere in the paperwork, a familiar marketing service appears. The original word has been encrypted.",
-    code:"PHWD DGV",
-    instruction:"A Caesar cipher was used. Each letter has been moved THREE places forward. Reverse the shift to recover the original words.",
-    answer:"META ADS",
-    hint:"Move every letter three places BACK in the alphabet. P becomes M.",
-    success:"Correct. The first connection has been recovered. The investigation is getting interesting..."
-  },
-  {
-    title:"The Suspicious Recommendation",
-    story:"An anonymous witness has left a statement about a highly questionable beef burger recommendation in Multan. The restaurant name has been encrypted. The witness insists this detail is important.",
-    code:"AWVBFRIIHH",
-    instruction:"The same encryption method was used. Reverse the three-letter shift. What restaurant name appears?",
-    answer:"XTSYCOFFEE",
-    hint:"A becomes X when you move three letters backwards. Keep going, letter by letter.",
-    success:"Unbelievable. That recommendation has officially entered the evidence archive. 😂"
-  },
-  {
-    title:"The Alias",
-    story:"The final recovered note contains four numbers. Investigators believe they represent a familiar nickname. Every letter has been assigned a number according to its position in the alphabet.",
-    code:"2 - 15 - 19 - 19",
-    instruction:"A = 1, B = 2, C = 3 ... Decode the four numbers.",
-    answer:"BOSS",
-    hint:"2 = B. 15 = O. Decode the remaining two numbers the same way.",
-    success:"Alias recovered. The final identity check is ready."
-  }
+
+{
+  title:"The Shared Interest",
+  story:"The first record shows two individuals connected through social media. Their content had something in common. A planned shoot was supposed to bring them together, but the meeting never happened as expected. What connected their worlds?",
+  code:"ELNH FXOWXUH",
+  instruction:"A Caesar cipher was used. Every letter has been moved THREE places forward. Reverse the shift to recover the original words.",
+  answer:"BIKE CULTURE",
+  hint:"Move each letter three places BACK in the alphabet. E becomes B. L becomes I."
+},
+
+{
+  title:"The Suspicious Recommendation",
+  story:"The next clue concerns a restaurant meeting and a highly questionable beef burger recommendation in Multan. An anonymous witness has encrypted the name of the restaurant. Apparently, this detail is unforgettable.",
+  code:"AWVBFRIIHH",
+  instruction:"The same encryption method was used. Reverse the three-letter shift. Which restaurant name appears?",
+  answer:"XTSYCOFFEE",
+  hint:"A becomes X when you move three letters backwards. Decode each letter one by one."
+},
+
+{
+  title:"The Alias",
+  story:"The final recovered note contains four numbers. Investigators believe they represent a familiar nickname. Every letter has been assigned a number according to its position in the alphabet.",
+  code:"2 - 15 - 19 - 19",
+  instruction:"A = 1, B = 2, C = 3 ... Decode the four numbers.",
+  answer:"BOSS",
+  hint:"2 = B. 15 = O. Decode the remaining two numbers the same way."
+}
+
 ];
 
 let current=0;
-let hintUsed=false;
 
 function show(id){
-  ["intro","game","identity","reveal","letterSection"].forEach(x=>
-    document.getElementById(x).classList.add("hidden")
-  );
+  ["intro","game","identity","reveal","letterSection"].forEach(x=>{
+    document.getElementById(x).classList.add("hidden");
+  });
+
   document.getElementById(id).classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -380,61 +601,86 @@ function startGame(){
 }
 
 function loadClue(){
+
   const c=clues[current];
+
   document.getElementById("stageCount").textContent=
     "EVIDENCE 0"+(current+1)+" / 03";
+
   document.getElementById("progressBar").style.width=
-    ((current)/3*100)+"%";
+    (current/3*100)+"%";
+
   document.getElementById("clueTitle").textContent=c.title;
   document.getElementById("clueStory").textContent=c.story;
   document.getElementById("clueCode").textContent=c.code;
   document.getElementById("clueInstruction").textContent=c.instruction;
+
   document.getElementById("answer").value="";
   document.getElementById("feedback").textContent="";
   document.getElementById("feedback").className="feedback";
+
   document.getElementById("hintBox").classList.add("hidden");
-  document.getElementById("answer").focus();
 }
 
 function showHint(){
+
   const box=document.getElementById("hintBox");
+
   box.textContent="INVESTIGATOR'S NOTE: "+clues[current].hint;
   box.classList.remove("hidden");
-  hintUsed=true;
 }
 
 function checkAnswer(){
-  const input=document.getElementById("answer").value
-    .trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
-  const expected=clues[current].answer.replace(/[^A-Z0-9]/g,"");
+
+  const input=document.getElementById("answer")
+    .value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+
+  const expected=clues[current].answer
+    .replace(/[^A-Z0-9]/g,"");
+
   const feedback=document.getElementById("feedback");
+
   if(input===expected){
-    feedback.textContent=clues[current].success;
+
+    feedback.textContent="Correct! Evidence verified. Proceeding...";
     feedback.className="feedback good";
+
     setTimeout(()=>{
       current++;
+
       if(current<clues.length){
         loadClue();
       }else{
         document.getElementById("progressBar").style.width="100%";
         show("identity");
       }
-    },1500);
+    },1400);
+
   }else{
-    feedback.textContent="Incorrect finding. Re-examine the evidence, Detective.";
+
+    feedback.textContent=
+      "Incorrect finding. Re-examine the evidence, Detective.";
+
     feedback.className="feedback bad";
   }
 }
 
 function checkIdentity(){
-  const val=document.getElementById("identityAnswer").value
-    .trim().toUpperCase();
+
+  const val=document.getElementById("identityAnswer")
+    .value.trim().toUpperCase();
+
   const feedback=document.getElementById("identityFeedback");
+
   if(val==="AFIF"){
+
     feedback.textContent="Identity verified. Case closed.";
     feedback.className="feedback good";
+
     setTimeout(()=>show("reveal"),1200);
+
   }else{
+
     feedback.textContent="Identity mismatch. Check the evidence again.";
     feedback.className="feedback bad";
   }
@@ -447,10 +693,11 @@ function showLetter(){
 document.getElementById("answer").addEventListener("keydown",e=>{
   if(e.key==="Enter")checkAnswer();
 });
+
 document.getElementById("identityAnswer").addEventListener("keydown",e=>{
   if(e.key==="Enter")checkIdentity();
 });
+
 </script>
 </body>
 </html>
-
